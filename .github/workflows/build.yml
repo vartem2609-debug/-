@@ -20,14 +20,23 @@ jobs:
           gradle-version: 8.1.1
 
       - name: Unpack project
-        run: unzip -q -o FightersArena.zip -d mod
+        run: |
+          unzip -q -o FightersArena.zip -d mod
+          find mod -maxdepth 3 | head -40
 
       - name: Build
-        working-directory: mod
-        run: gradle build --no-daemon
+        run: |
+          FILE=$(find mod -name settings.gradle | head -n 1)
+          if [ -z "$FILE" ]; then
+            echo "settings.gradle not found inside FightersArena.zip"
+            exit 1
+          fi
+          cd "$(dirname "$FILE")"
+          pwd
+          gradle build --no-daemon
 
       - name: Upload jar
         uses: actions/upload-artifact@v4
         with:
           name: fightersarena-jar
-          path: mod/build/libs/*.jar
+          path: mod/**/build/libs/*.jar
