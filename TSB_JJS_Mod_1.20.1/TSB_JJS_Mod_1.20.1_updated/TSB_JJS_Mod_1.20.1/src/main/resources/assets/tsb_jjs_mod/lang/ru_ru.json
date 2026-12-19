@@ -1,0 +1,14 @@
+{
+  "key.categories.tsb_jjs_mod": "TSB x JJS: Боевая система",
+  "key.tsb_jjs_mod.m1": "Комбо M1",
+  "key.tsb_jjs_mod.ability1": "Способность 1",
+  "key.tsb_jjs_mod.ability2": "Способность 2",
+  "key.tsb_jjs_mod.ability3": "Способность 3",
+  "key.tsb_jjs_mod.ability4": "Способность 4",
+  "key.tsb_jjs_mod.characters": "Выбор персонажа",
+  "key.tsb_jjs_mod.awakening": "Пробуждение",
+  "screen.tsb_jjs_mod.characters": "Выбор бойца",
+  "gui.tsb_jjs_mod.select": "Выбрать персонажа",
+  "key.tsb_jjs_mod.uppercut": "Апперкот",
+  "key.tsb_jjs_mod.downslam": "Удар об землю"
+}
