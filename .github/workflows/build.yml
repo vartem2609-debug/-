@@ -1,0 +1,43 @@
+
+name: Build TSB JJS Mod
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: TSB_JJS_Mod_1.20.1/TSB_JJS_Mod_1.20.1_updated/TSB_JJS_Mod_1.20.1
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Install Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+
+      - name: Build
+        run: gradle build --no-daemon
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: TSB-JJS-Mod-1.20.1
+          path: TSB_JJS_Mod_1.20.1/TSB_JJS_Mod_1.20.1_updated/TSB_JJS_Mod_1.20.1/build/libs/*.jar
+          if-no-files-found: error
